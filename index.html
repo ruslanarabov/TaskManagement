@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management Dashboard</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <span class="brand-icon" aria-hidden="true">✓</span>
+            <span class="brand">Task Management</span>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <div class="page-heading">
+            <div>
+                <h1>Tasks</h1>
+                <p>Organize and track your team's work.</p>
+            </div>
+            <button id="add-task" class="button primary" disabled>+ Add New Task</button>
+        </div>
+
+        
+        <section class="statistics" aria-label="Task statistics">
+            <article class="stat-card">
+                <div class="stat-label">Total Tasks</div>
+                <strong id="total">0</strong>
+            </article>
+            <article class="stat-card">
+                <div class="stat-label"><span class="dot green"></span>Completed Tasks</div>
+                <strong id="completed">0</strong>
+            </article>
+            <article class="stat-card">
+                <div class="stat-label"><span class="dot amber"></span>Pending Tasks</div>
+                <strong id="pending">0</strong>
+            </article>
+        </section>
+
+        <section class="task-panel" aria-label="Task list">
+            
+            <div class="filters">
+                <div class="field search-field">
+                    <label for="search">Search</label>
+                    <input type="search" id="search" placeholder="Search task title...">
+                </div>
+                <div class="field">
+                    <label for="user-filter">User</label>
+                    <select id="user-filter">
+                        <option value="all">All users</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="status-filter">Status</label>
+                    <select id="status-filter">
+                        <option value="all">All statuses</option>
+                        <option value="completed">Completed</option>
+                        <option value="pending">Pending</option>
+                    </select>
+                </div>
+                <button id="reset-filters" class="button secondary">Reset Filters</button>
+            </div>
+
+            <div class="list-heading">
+                <h2>All tasks</h2>
+                <span id="result-count" aria-live="polite"></span>
+            </div>
+            <p id="message" role="status" class="message" hidden></p>
+            <p id="storage-message" role="status" class="storage-message" hidden></p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col"><span class="sr-only">Completed</span></th>
+                            <th scope="col">Task title</th>
+                            <th scope="col">Assigned to</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tasks"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    
+    <dialog id="task-modal" aria-labelledby="modal-title">
+        <form id="task-form" novalidate>
+            <div class="modal-heading">
+                <h2 id="modal-title">Add New Task</h2>
+                <button type="button" id="close-modal" class="close-button" aria-label="Close modal">×</button>
+            </div>
+            <div class="modal-fields">
+                <div class="field">
+                    <label for="task-title">Task Title</label>
+                    <input id="task-title" type="text" minlength="3" required placeholder="Enter task title">
+                </div>
+                <div class="field">
+                    <label for="task-user">Select User</label>
+                    <select id="task-user" required>
+                        <option value="">Choose a user</option>
+                    </select>
+                </div>
+                <p id="form-error" class="error-text" role="alert" hidden></p>
+            </div>
+            <div class="modal-actions">
+                <button type="button" id="cancel-modal" class="button secondary">Cancel</button>
+                <button type="submit" class="button primary">Save</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+</html>
